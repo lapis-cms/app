@@ -1,0 +1,3 @@
+# The starter's own CI stays out of the sites made from it.
+/.github        export-ignore
+/.gitattributes export-ignore

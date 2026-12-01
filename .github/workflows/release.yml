@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    name: Starter site
+    uses: ./.github/workflows/site.yml
+
+  publish:
+    name: GitHub release and Packagist
+    needs: [site]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "Lapis starter site ${GITHUB_REF_NAME#v}" --generate-notes
+
+      - name: Packagist
+        env:
+          PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+        run: |
+          if [ -z "$PACKAGIST_USERNAME" ] || [ -z "$PACKAGIST_TOKEN" ]; then
+            echo "::warning::No PACKAGIST_USERNAME / PACKAGIST_TOKEN secret: Packagist reads the tag through its GitHub hook."
+            exit 0
+          fi
+          code=$(curl -sS -o response.json -w '%{http_code}' -X POST \
+            -H 'Content-Type: application/json' \
+            -H "Authorization: Bearer ${PACKAGIST_USERNAME}:${PACKAGIST_TOKEN}" \
+            -d "{\"repository\":\"https://github.com/${GITHUB_REPOSITORY}\"}" \
+            https://packagist.org/api/update-package)
+          cat response.json; echo
+          case "$code" in
+            2??) ;;
+            *) echo "::error::Packagist answered ${code}. Is the package submitted on packagist.org (the first release is submitted by hand)?"; exit 1 ;;
+          esac

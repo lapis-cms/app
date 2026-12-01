@@ -1,0 +1,8 @@
+/vendor/
+/.env
+/storage/
+/public/assets/
+/public/uploads
+# Downloaded by ./lapis importmap:install
+/assets/vendor/
+/.tempest/

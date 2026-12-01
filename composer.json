@@ -1,0 +1,43 @@
+{
+    "name": "lapis/app",
+    "description": "A new site on Lapis CMS",
+    "type": "project",
+    "license": "MIT",
+    "homepage": "https://lapis-cms.dev",
+    "support": {
+        "docs": "https://lapis-cms.dev/docs/installation",
+        "issues": "https://github.com/lapis-cms/cms/issues",
+        "source": "https://github.com/lapis-cms/app"
+    },
+    "require": {
+        "php": "^8.5",
+        "lapis/cms": "^1.0"
+    },
+    "require-dev": {
+        "carthage-software/mago": "^1.62"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "@php lapis setup",
+            "@php lapis skill:install"
+        ],
+        "format": "mago fmt",
+        "lint": "mago lint",
+        "analyze": "mago analyze",
+        "check": [
+            "mago fmt --check",
+            "@lint",
+            "@analyze"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
