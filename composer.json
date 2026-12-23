@@ -11,7 +11,8 @@
     },
     "require": {
         "php": "^8.5",
-        "lapis/cms": "^1.0"
+        "lapis/cms": "^1.3",
+        "tempest/framework": "^3.21@dev"
     },
     "require-dev": {
         "carthage-software/mago": "^1.62"
