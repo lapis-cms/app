@@ -6,12 +6,12 @@
 ?>
 <x-layout>
     <section class="hero">
-        <x-block name="title" tag="h1">Welcome</x-block>
-        <x-block name="lead" tag="p" class="lead">This site runs on Lapis. Sign in to edit any text on the page.</x-block>
+        <x-block name="title" tag="h1">Your Lapis site is ready</x-block>
+        <x-block name="lead" tag="p" class="lead">Sign in and select this text to change it.</x-block>
     </section>
 
     <x-block name="body" type="richtext" class="prose">
-        <p>Start here: edit this text, then add pages in the toolbar (Pages → New page).</p>
-        <p>Templates live in <code>pages/</code>, shared parts in <code>components/</code>, styles and scripts in <code>assets/</code>.</p>
+        <p>To add another page, choose Pages → New page in the toolbar.</p>
+        <p>To change the layout, edit the templates in <code>pages/</code> and shared components in <code>components/</code>. Put styles and scripts in <code>assets/</code>.</p>
     </x-block>
 </x-layout>

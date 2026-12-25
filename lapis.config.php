@@ -14,11 +14,11 @@ return new LapisConfig(
 
     // Global settings, edited in the toolbar (Settings). In templates: {{ $site->site_name }}
     settings: [
-        'site_name' => new Text('Site name', default: 'My site', help: 'Browser tab, search engines, footer.'),
+        'site_name' => new Text('Site name', default: 'My site', help: 'This name appears in browser tabs, search results and the footer.'),
         'site_description' => new Textarea(
             'Default description',
             default: 'A new site built with Lapis.',
-            help: 'For search engines and sharing, when a page has none of its own.',
+            help: 'Search engines and social networks can use this text when a page has no description.',
         ),
         'og_image' => new Image('Sharing image'),
         // The fallback menu: $cms->menu() gives this until pages are marked "Show in the menu".

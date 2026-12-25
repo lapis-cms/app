@@ -1,13 +1,19 @@
 # My site
 
-A site on [Lapis CMS](https://lapis-cms.dev): file-routed pages, inline editing, SQLite (or MySQL, PostgreSQL).
+Use this [Lapis CMS](https://lapis-cms.dev) starter to build a PHP site that clients can edit on the page. It uses SQLite by default. To use MySQL or PostgreSQL, [configure the database](https://lapis-cms.dev/docs/deploy#the-database) before setup.
+
+## Start the site
+
+Install PHP 8.5 or newer and Composer. From the project folder, run:
 
 ```bash
 composer install
 ./lapis setup        # .env with a signing key, storage, vendor assets, the first account
 ```
 
-Serve `public/` on a secure origin — `php -S localhost:8000 -t public/` locally, or HTTPS for custom local domains and production (Lapis checks the browser's `Sec-Fetch-*` headers) — then sign in at `/_lapis/login`.
+Run `php -S localhost:8000 -t public/`. Open [the local sign-in page](http://localhost:8000/_lapis/login) with the account you created during setup. You should see the editor toolbar.
+
+For a custom local domain or a live server, serve `public/` over HTTPS. Lapis checks the browser's `Sec-Fetch-*` headers, which require a secure origin.
 
 ## Where things are
 
